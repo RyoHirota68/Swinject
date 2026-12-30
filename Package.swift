@@ -20,5 +20,7 @@ let package = Package(
                 path: "Sources"),
         .testTarget(name: "SwinjectTests",
                     dependencies: ["Swinject"]),
-    ]
+    ],
+    // xcmutate measurement only: the tests do not build in Swift 6 mode with Swift 6.4
+    swiftLanguageModes: [.v5]
 )
