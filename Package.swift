@@ -19,7 +19,9 @@ let package = Package(
         .target(name: "Swinject",
                 path: "Sources"),
         .testTarget(name: "SwinjectTests",
-                    dependencies: ["Swinject"]),
+                    dependencies: ["Swinject"],
+                    // xcmutate measurement only: XCTMeasureOptions is not in XCTest on Linux
+                    exclude: ["ContainerTests.Speed.swift"]),
     ],
     // xcmutate measurement only: the tests do not build in Swift 6 mode with Swift 6.4
     swiftLanguageModes: [.v5]
